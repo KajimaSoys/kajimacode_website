@@ -15,7 +15,7 @@ def telepush_send(order_data: dict) -> None:
     if order_data.get("message"):
         message = f"Клиент оставил сообщение: {order_data.get('message')}"
 
-    data = {"text": f"*С сайта kajimacode.ru поступила новая заявка!*\n"
+    data = {"text": f"*С сайта kajimacode.com поступила новая заявка!*\n"
                     f"Имя: {order_data.get('name')}\n"
                     f"Почта: {order_data.get('mail')}\n"
                     f"{message}"}

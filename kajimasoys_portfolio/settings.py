@@ -53,9 +53,13 @@ MIDDLEWARE = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://kajimacode.ru",
-    "https://ru.kajimacode.ru"
+    "https://kajimacode.com",
+    "https://ru.kajimacode.com",
 ]
+# Extra origins from env (comma-separated), e.g. CSRF_TRUSTED=https://example.com
+CSRF_TRUSTED_ORIGINS.extend(
+    filter(None, os.environ.get("CSRF_TRUSTED", "").split(","))
+)
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
