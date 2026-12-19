@@ -10,8 +10,7 @@ from django.views.decorators.cache import cache_page
 from datetime import datetime, timedelta, timezone
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class GroupViewSet(viewsets.ModelViewSet):
+class GroupViewSet(viewsets.ReadOnlyModelViewSet):
     """
     API endpoint that allows Groups to be viewed
     """
@@ -37,8 +36,7 @@ class GroupViewSet(viewsets.ModelViewSet):
 #     serializer_class = ProjectSerializer
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class ProjectViewSet(viewsets.ModelViewSet):
+class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
     """
     API endpoint for All Project
     """
@@ -53,8 +51,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class WorkViewSet(viewsets.ModelViewSet):
+class WorkViewSet(viewsets.ReadOnlyModelViewSet):
     """
     API endpoint that allows Works to be viewed
     """
@@ -62,8 +59,7 @@ class WorkViewSet(viewsets.ModelViewSet):
     serializer_class = CoreWorkSerializer
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class SkillViewSet(viewsets.ModelViewSet):
+class SkillViewSet(viewsets.ReadOnlyModelViewSet):
     """
     API endpoint for Skills
     """

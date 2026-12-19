@@ -44,12 +44,13 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # must be placed before CommonMiddleware, see django-cors-headers docs
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -64,8 +65,25 @@ CSRF_TRUSTED_ORIGINS.extend(
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly'
-    ]
+    ],
+    # Per-IP limits for the public forms (service/views.py)
+    'DEFAULT_THROTTLE_RATES': {
+        'order': os.environ.get('THROTTLE_ORDER', '5/hour'),
+        'rate': os.environ.get('THROTTLE_RATE', '30/hour'),
+        'feedback': os.environ.get('THROTTLE_FEEDBACK', '10/hour'),
+    },
+    # Number of reverse proxies in front of Django (host proxy -> nginx container).
+    # Used to take the real client IP from X-Forwarded-For without trusting
+    # values the client itself may have put there.
+    'NUM_PROXIES': int(os.environ.get('NUM_PROXIES', '2')),
 }
+
+# Security headers / cookies
+X_FRAME_OPTIONS = 'DENY'
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
+SESSION_COOKIE_HTTPONLY = True
 
 ROOT_URLCONF = 'kajimasoys_portfolio.urls'
 
@@ -127,6 +145,10 @@ try:
     from .local_settings import *
 except ImportError:
     from .prod_settings import *
+
+if not DEBUG:
+    # Browsable API is a debugging tool, serve plain JSON in production
+    REST_FRAMEWORK['DEFAULT_RENDERER_CLASSES'] = ['rest_framework.renderers.JSONRenderer']
 
 
 # app-model ordering
