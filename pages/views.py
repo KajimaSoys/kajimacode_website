@@ -1,11 +1,8 @@
 from django.shortcuts import render
 from .serializers import *
 from rest_framework import viewsets
-from rest_framework import permissions
-from rest_framework.decorators import permission_classes
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class NavbarViewSet(viewsets.ModelViewSet):
+class NavbarViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about Navbar depending on the language
     """
@@ -20,8 +17,7 @@ class NavbarViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class FooterViewSet(viewsets.ModelViewSet):
+class FooterViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about Footer depending on the language
     """
@@ -36,8 +32,7 @@ class FooterViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class CookieElementViewSet(viewsets.ModelViewSet):
+class CookieElementViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about CookieElement depending on the language
     """
@@ -52,8 +47,7 @@ class CookieElementViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class RateElementViewSet(viewsets.ModelViewSet):
+class RateElementViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about RateElement depending on the language
     """
@@ -68,8 +62,7 @@ class RateElementViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class MainPageViewSet(viewsets.ModelViewSet):
+class MainPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about MainPage depending on the language
     """
@@ -84,8 +77,7 @@ class MainPageViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class ProjectsPageViewSet(viewsets.ModelViewSet):
+class ProjectsPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about ProjectsPage depending on the language
     """
@@ -100,8 +92,7 @@ class ProjectsPageViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class SkillsPageViewSet(viewsets.ModelViewSet):
+class SkillsPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about SkillsPage depending on the language
     """
@@ -116,8 +107,7 @@ class SkillsPageViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class AboutPageViewSet(viewsets.ModelViewSet):
+class AboutPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about AboutPage depending on the language
     """
@@ -132,8 +122,7 @@ class AboutPageViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class TermsPageViewSet(viewsets.ModelViewSet):
+class TermsPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about TermsPage depending on the language
     """
@@ -148,8 +137,7 @@ class TermsPageViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class PrivacyPageViewSet(viewsets.ModelViewSet):
+class PrivacyPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about PrivacyPage depending on the language
     """
@@ -164,8 +152,7 @@ class PrivacyPageViewSet(viewsets.ModelViewSet):
         return queryset
 
 
-@permission_classes((permissions.IsAuthenticatedOrReadOnly,))
-class CookiesPageViewSet(viewsets.ModelViewSet):
+class CookiesPageViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Api endpoint that returns information about CookiesPage depending on the language
     """

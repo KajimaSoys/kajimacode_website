@@ -4,6 +4,9 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = (os.environ.get('DEBUG') == 'True')
 SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('SECRET_KEY environment variable is not set')
 
 ALLOWED_HOSTS = []
 ALLOWED_HOSTS.extend(
@@ -36,8 +39,9 @@ DATABASES = {
 
 STATIC_ROOT = os.path.join(BASE_DIR, "static/")
 
-CSRF_COOKIE_SECURE = (os.environ.get('CSRF_COOKIE_SECURE', False) == 'True')
-SESSION_COOKIE_SECURE = (os.environ.get('SESSION_COOKIE_SECURE', False) == 'True')
+# Secure (HTTPS-only) cookies by default outside of DEBUG, can be overridden from env
+CSRF_COOKIE_SECURE = (os.environ.get('CSRF_COOKIE_SECURE', str(not DEBUG)) == 'True')
+SESSION_COOKIE_SECURE = (os.environ.get('SESSION_COOKIE_SECURE', str(not DEBUG)) == 'True')
 
 CACHES = {
     'default': {

@@ -96,7 +96,7 @@ export default {
       this.sendRate()
     },
 
-    async sendRate() {
+    async sendRate(retries = 0) {
       let rateBody = {
         request: {
           source: this.source,
@@ -114,12 +114,16 @@ export default {
           .then(response => {
             console.log(response.data.success)
           })
-          .catch(() => {
+          .catch(error => {
             console.log('Error during post request')
-            console.log('retrying..')
-            setTimeout(() => {
-              this.sendRate()
-            }, 5000)
+            // Retry only network/server errors, and not forever: 4xx (validation, rate limit) won't succeed on retry
+            const status = error.response ? error.response.status : 0
+            if ((status === 0 || status >= 500) && retries < 3) {
+              console.log('retrying..')
+              setTimeout(() => {
+                this.sendRate(retries + 1)
+              }, 5000)
+            }
           })
     },
 
