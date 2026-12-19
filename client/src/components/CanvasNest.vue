@@ -2,7 +2,6 @@
   <div
       ref="canvasNestContainer"
       class="canvas-nest-container"
-      :style="{height: this.height}"
   >
     <canvas ref="canvas" class="canvas-nest"></canvas>
   </div>
@@ -19,10 +18,6 @@ const POINT_COLOR = 'rgba(0,0,0)';
 export default {
   name: 'CanvasNestComponent',
   props: {
-    height: {
-      default: '100vh',
-      type: String
-    },
     count: {
       default: 100,
       type: Number
@@ -55,8 +50,20 @@ export default {
       this.all = this.points.concat([this.cursor]);
 
       this.resizeObserver = new ResizeObserver(() => {
-        this.width = container.clientWidth;
-        this.containerHeight = container.clientHeight;
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        // the container follows the page height (content arrives after mount),
+        // stretch the points over the new size instead of leaving them bunched up
+        if (this.width && this.containerHeight) {
+          const kx = width / this.width;
+          const ky = height / this.containerHeight;
+          this.points.forEach(p => {
+            p.x *= kx;
+            p.y *= ky;
+          });
+        }
+        this.width = width;
+        this.containerHeight = height;
       });
       this.resizeObserver.observe(container);
       window.addEventListener('resize', this.resizeCanvas);
@@ -150,9 +157,11 @@ export default {
 </script>
 
 <style scoped>
+/* Covers #app (see main.js) exactly: never makes the page longer than its content */
 .canvas-nest-container {
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 0;
   width: 100%;
   z-index: -1;

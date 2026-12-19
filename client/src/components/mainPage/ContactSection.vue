@@ -107,7 +107,6 @@ export default {
           screen_resolution: `${window.screen.width}x${window.screen.height}`,
           browser_language: navigator.language,
           timezone: new Date().getTimezoneOffset(),
-          cookie: document.cookie
         }
       }
 

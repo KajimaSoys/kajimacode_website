@@ -27,6 +27,14 @@ class ServiceApiTests(TestCase):
         telepush_send.assert_called_once()
 
     @mock.patch('service.views.telepush_send')
+    def test_send_request_ignores_cookie(self, telepush_send):
+        # older cached clients still send document.cookie, it must not be stored
+        body = {'request': {'name': 'Name', 'mail': 'mail@example.com', 'cookie': 'csrftoken=secret', **self.meta}}
+        response = self.client.post('/api/v1/send_request', body, content_type='application/json')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Order.objects.get().cookie, '')
+
+    @mock.patch('service.views.telepush_send')
     def test_send_request_invalid(self, telepush_send):
         response = self.client.post('/api/v1/send_request', {'request': {}}, content_type='application/json')
         self.assertEqual(response.status_code, 400)
