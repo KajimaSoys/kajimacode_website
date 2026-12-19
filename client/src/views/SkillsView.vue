@@ -57,8 +57,8 @@ export default {
             : 'KajimaCode | Building Innovative and High-Quality Websites',
         type: 'website',
         url: ru
-            ? 'https://ru.kajimacode.ru/skills'
-            : 'https://kajimacode.ru/skills',
+            ? 'https://ru.kajimacode.com/skills'
+            : 'https://kajimacode.com/skills',
         description: ru
             ? 'Здесь я рассказываю о своих навыках веб-разработки и дизайна. Узнайте, как я могу помочь вашему бизнесу.'
             : 'Here I talk about my web development and design skills. Find out how I can help your business.',
@@ -69,25 +69,25 @@ export default {
         'locale:alternate': ru
             ? 'en_GB'
             : 'ru_RU',
-        image: 'https://kajimacode.ru/images/meta-img.png',
-        'image:alt': 'This is the main page of the kajimacode.ru website. There is a navigation bar at the top, the inscription "I DEVELOP WEBSITES" on the left, and the button "Contact me!" at the bottom. On the right is a 3d object with the site logo.'
+        image: 'https://kajimacode.com/images/meta-img.png',
+        'image:alt': 'This is the main page of the kajimacode.com website. There is a navigation bar at the top, the inscription "I DEVELOP WEBSITES" on the left, and the button "Contact me!" at the bottom. On the right is a 3d object with the site logo.'
       },
       twitter: {
         card: 'summary',
         site: ru
-            ? 'https://ru.kajimacode.ru/skills'
-            : 'https://kajimacode.ru/skills',
+            ? 'https://ru.kajimacode.com/skills'
+            : 'https://kajimacode.com/skills',
         title: ru
             ? 'KajimaCode | Создание инновационных и качественных веб-сайтов'
             : 'KajimaCode | Building Innovative and High-Quality Websites',
         description: ru
             ? 'Здесь я рассказываю о своих навыках веб-разработки и дизайна. Узнайте, как я могу помочь вашему бизнесу.'
             : 'Here I talk about my web development and design skills. Find out how I can help your business.',
-        image: 'https://kajimacode.ru/images/meta-img.png',
-        'image:alt': 'This is the main page of the kajimacode.ru website. There is a navigation bar at the top, the inscription "I DEVELOP WEBSITES" on the left, and the button "Contact me!" at the bottom. On the right is a 3d object with the site logo.'
+        image: 'https://kajimacode.com/images/meta-img.png',
+        'image:alt': 'This is the main page of the kajimacode.com website. There is a navigation bar at the top, the inscription "I DEVELOP WEBSITES" on the left, and the button "Contact me!" at the bottom. On the right is a 3d object with the site logo.'
       },
       link: [
-        {rel: 'canonical', href: ru ? 'https://ru.kajimacode.ru' : 'https://kajimacode.ru'}
+        {rel: 'canonical', href: ru ? 'https://ru.kajimacode.com' : 'https://kajimacode.com'}
       ]
     })
   },
