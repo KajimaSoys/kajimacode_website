@@ -362,7 +362,17 @@ export default {
 .zero-opacity {
   opacity: 0;
   height: 0;
-  visibility: collapse;
+  /* without it the hidden block spills out of its zero height and, since
+     newer element-plus makes .el-card__body scrollable, the card gets a scrollbar
+     that scrolls into empty space */
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the card grows with its content, as it did before the element-plus update */
+.card-container :deep(.el-card__body) {
+  overflow: visible;
 }
 
 .el-card.is-hover-shadow {

@@ -14,4 +14,9 @@ body, html {
   margin: 0;
 }
 
+/* containing block for the CanvasNest background, so it spans the page content */
+#app {
+  position: relative;
+}
+
 </style>

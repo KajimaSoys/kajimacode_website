@@ -20,8 +20,7 @@ class RequestsOrderSerializer(serializers.ModelSerializer):
         fields = ('name',
                   'mail',
                   'message',
-                  *CLIENT_INFO_FIELDS,
-                  'cookie')
+                  *CLIENT_INFO_FIELDS,)
 
 
 class RequestsRateSerializer(serializers.ModelSerializer):
